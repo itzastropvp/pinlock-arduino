@@ -2,13 +2,10 @@
 #include <LiquidCrystal.h>
 #include <Servo.h>
 
-//================ LCD =================
 LiquidCrystal lcd(12, 11, 9, 8, 7, 6);
 
-//================ Servo ===============
 Servo lockServo;
 
-//================ Keypad ==============
 const byte ROWS = 4;
 const byte COLS = 4;
 
@@ -19,13 +16,11 @@ char keys[ROWS][COLS] = {
   {'*','0','#','D'}
 };
 
-// ПРАВИЛЬНЕ підключення
 byte rowPins[ROWS] = {2, 3, 4, 5};
 byte colPins[COLS] = {A0, A1, A2, A3};
 
 Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
 
-//================ Password ============
 const String password = "1234";
 String entered = "";
 
@@ -35,7 +30,6 @@ bool blocked = false;
 unsigned long blockStart = 0;
 const unsigned long blockTime = 30000;
 
-//======================================
 
 void setup() {
 
